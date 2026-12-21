@@ -1,0 +1,29 @@
+# Claves y variables de entorno (NUNCA subir a GitHub)
+.env
+.env.*
+
+# Entorno virtual de Python
+.venv/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Datos generados y archivos de ejecución
+historial.db
+*.db-journal
+*.db-wal
+salidas/
+seguimiento.csv
+registro.txt
+
+# Archivos PDF (CV personal y CVs generados)
+*.pdf
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

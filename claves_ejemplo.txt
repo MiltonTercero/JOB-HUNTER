@@ -1,0 +1,10 @@
+# 1) instalar.bat copia este archivo como ".env" (si no, cópialo tú y ponle ese nombre).
+# 2) Pega tus claves después del signo =, sin comillas ni espacios.
+# 3) NUNCA compartas el archivo .env con nadie ni lo subas a GitHub.
+
+GEMINI_API_KEY=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Solo si usas Claude (agente.py --claude). Créala en platform.claude.com > API Keys
+ANTHROPIC_API_KEY=

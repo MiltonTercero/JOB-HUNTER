@@ -1,0 +1,78 @@
+# ============================================================
+#  CONFIGURACIÓN DEL AGENTE (puedes cambiar estos valores)
+# ============================================================
+
+busqueda:
+  # Palabras para buscar en portales en inglés (Remotive, Himalayas)
+  palabras_clave: ["help desk", "it support", "technical support", "junior developer",
+                   "web developer", "data analyst", "python", "intern"]
+  # Palabras para buscar en portales en español (Get on Board)
+  palabras_clave_es: ["soporte", "desarrollador web", "analista de datos", "practicante"]
+  dias_atras: 7               # solo vacantes publicadas en los últimos N días
+  # DÓNDE: se aceptan solo
+  #   - vacantes PRESENCIALES o HÍBRIDAS en Panamá, y
+  #   - vacantes REMOTAS abiertas a Panamá, Latinoamérica o todo el mundo.
+  # Una remota que dice solo "USA", "Europe", "Berlin", etc. se descarta.
+  ubicaciones_aceptadas: ["panama", "panamá", "latam", "latin america", "latinoamerica",
+                          "south america", "central america", "americas", "amer", "worldwide",
+                          "anywhere", "global"]
+  # Aunque digan "Americas" o "AMER", estas palabras indican que NO es para Panamá
+  ubicaciones_rechazadas: ["north america", "namer", "us only", "usa only", "united states only",
+                           "u.s. only", "canada only"]
+  # Palabras en el TÍTULO que descartan la vacante
+  excluir_titulo: ["senior", "sr.", "sr ", "lead", "principal", "staff", "manager",
+                   "director", "head of", "architect", "gerente"]
+  # Palabras en cualquier parte que la descartan
+  excluir_texto: ["german required", "fluent german", "alemán", "us citizens only",
+                  "security clearance", "must be located in the us"]
+  max_anios_experiencia: 2    # descarta si piden más años que esto (ej. "5+ years")
+
+ia:
+  modelo: "gemini-flash-lite-latest"
+  modelos_respaldo: ["gemini-flash-latest"]   # se usan si el principal está saturado
+  max_evaluar: 20             # cuántas vacantes de EMPLEO (las mejores por reglas) revisa la IA al día
+  max_diarias: 7              # cuántos EMPLEOS te llegan por Telegram con CV y mensaje
+  puntaje_minimo: 70          # 0-100: nota mínima de la IA para enviártela (los proyectos parecidos usan ~80)
+  segundos_entre_llamadas: 13 # pausa para no pasar el límite del plan gratis
+
+fuentes:                      # todas tienen una API o feed público que permite este uso
+  remotive: true              # remotive.com (remotas, en inglés)
+  jobicy: true                # jobicy.com (remotas, en inglés)
+  himalayas: true             # himalayas.app (remotas abiertas a Panamá)
+  getonbrd: true              # getonbrd.com (tech en Latinoamérica, en español)
+  weworkremotely: true        # weworkremotely.com, el portal remoto más conocido (programación, soporte, sysadmin)
+  remoteok: true              # remoteok.com (remotas de todo el mundo)
+  workingnomads: true         # workingnomads.com (remotas de todo el mundo)
+  arbeitnow: false            # arbeitnow.com: casi todo es presencial en Alemania, por eso está apagada
+  # Empresas que contratan remoto y publican sus vacantes en Greenhouse, Lever o Ashby.
+  # Se pone la última parte de su página de empleos, ej. boards.greenhouse.io/EMPRESA -> "EMPRESA".
+  # Puedes agregar o quitar empresas. Si una cambia de sistema, verás un aviso y seguirá con las demás.
+  greenhouse: ["canonical",   # Ubuntu: muchas remotas "Worldwide"/"Americas", incluye soporte de nivel inicial
+               "wikimedia"]   # Wikipedia: remotas
+  lever: ["hostinger"]        # Hosting web: publica soporte técnico "based in Latin America"
+  ashby: ["supabase"]         # Base de datos: remotas "Global" y "AMER"
+
+# ------------------------------------------------------------
+#  PROYECTOS FREELANCE (te pagan por un trabajo puntual)
+#  Para estos no se hace CV: te llega una PROPUESTA lista para copiar
+#  y un precio sugerido. Tú decides si la envías desde la página del proyecto.
+# ------------------------------------------------------------
+freelance:
+  activo: true
+  freelancer: true            # freelancer.com (API pública de búsqueda)
+  palabras_clave: ["python", "html css", "website", "excel data", "data entry", "sql"]
+  dias_atras: 3               # proyectos publicados en los últimos N días (se llenan rápido)
+  presupuesto_minimo_usd: 30  # descarta proyectos que pagan menos que esto (en dólares)
+  max_ofertas: 40             # descarta si ya hay más de N propuestas (muy difícil destacar)
+  max_evaluar: 10             # cuántos proyectos revisa la IA al día
+  max_diarios: 5              # cuántos te llegan por Telegram
+  puntaje_minimo: 65          # nota mínima para enviártelo
+
+# Se usa solo cuando corres:  .venv\Scripts\python.exe agente.py --claude
+claude:
+  # claude-opus-5-5   -> el más capaz      (aprox. US$0.70 por corrida)
+  # claude-sonnet-5-5 -> intermedio        (aprox. US$0.35 por corrida)
+  # claude-haiku-5-5  -> el más económico  (aprox. US$0.02 por corrida)
+  modelo: "claude-opus-5-5"
+  esfuerzo: "low"             # low / medium / high: más alto = piensa más y cuesta más
+  segundos_entre_llamadas: 1
