@@ -23,6 +23,14 @@ registro.txt
 # Archivos PDF (CV personal y CVs generados)
 *.pdf
 
+# CV personal y archivos base generados por preparar_cv.py
+cv_base.yaml
+cv_base_en.yaml
+CV.txt
+CV.md
+cv.txt
+cv.md
+
 # Archivos del sistema operativo
 .DS_Store
 Thumbs.db

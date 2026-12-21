@@ -13,19 +13,19 @@ Nunca postula por ti: tú revisas y envías.
 | `agente.py` | El agente (no hace falta tocarlo) |
 | `fuentes.py`, `cv_pdf.py` | Partes del agente: dónde busca y cómo crea el PDF |
 | `config.yaml` | **Lo que buscas**: palabras clave, cuántas vacantes, nota mínima… |
-| `cv_base.yaml` | **Tu CV** en español (una sola columna). El agente solo elige y reordena lo que hay aquí |
-| `cv_base_en.yaml` | Tu CV en inglés, para vacantes en inglés |
+| `preparar_cv.py` | Lee tu archivo `CV.pdf`, `CV.txt` o `CV.md` y crea `cv_base.yaml` y `cv_base_en.yaml` automáticamente |
+| `configurar_cv.bat` | Ejecuta `preparar_cv.py` con doble clic |
 | `claves_ejemplo.txt` | Modelo del archivo donde van tus claves |
-| `instalar.bat` | Instala lo necesario (una vez) |
+| `instalar.bat` | Crea el entorno virtual e instala lo necesario (una vez) |
 | `ejecutar.bat` | Corre el agente una vez con Gemini |
 | `ejecutar_claude.bat` | Corre el agente una vez con Claude |
 | `programar_tarea.bat` | Lo deja corriendo solo todos los días a las 8:00 a. m. |
 | `seguimiento.bat` | Guarda los botones que tocaste en Telegram y abre `seguimiento.csv` |
 
-Se crean solos: `historial.db` (vacantes ya vistas, para no repetirlas), `salidas\FECHA\` (los PDF y un `resumen.csv` para Excel), `seguimiento.csv` (todo lo que te llegó y si postulaste) y `registro.txt` (lo que pasó en cada corrida).
+Se crean solos: `cv_base.yaml` y `cv_base_en.yaml` (con `preparar_cv.py`), `historial.db` (vacantes ya vistas, para no repetirlas), `salidas\FECHA\` (los PDF y un `resumen.csv` para Excel), `seguimiento.csv` (todo lo que te llegó y si postulaste) y `registro.txt` (lo que pasó en cada corrida).
 
 ## Paso 1: instalar (una sola vez)
-Doble clic en **`instalar.bat`**. Al final se crea el archivo `.env`.
+Doble clic en **`instalar.bat`**. Si no existe la carpeta `.venv`, la crea automáticamente, instala las librerías y copia `claves_ejemplo.txt` como `.env`.
 
 ## Paso 2: poner tus claves en `.env`
 Abre `.env` con el Bloc de notas y completa (sin comillas ni espacios):
@@ -40,7 +40,18 @@ Abre `.env` con el Bloc de notas y completa (sin comillas ni espacios):
 
 Guarda el archivo. **No compartas `.env` con nadie** ni lo subas a GitHub.
 
-## Paso 3: probar
+## Paso 3: generar tu CV base automáticamente
+Coloca tu CV en esta carpeta con el nombre **`CV.pdf`**, **`CV.txt`** o **`CV.md`** y haz doble clic en **`configurar_cv.bat`** (o ejecuta en terminal):
+```
+.venv\Scripts\python.exe preparar_cv.py
+```
+El programa extrae el texto de tu CV, usa Gemini (o Claude con `--claude`) y crea automáticamente:
+- `cv_base.yaml` (en español, con tu sección `contacto`)
+- `cv_base_en.yaml` (en inglés, con el mismo orden y los mismos `id`)
+
+Revisa ambos archivos para confirmar que todo esté correcto y ajusta `config.yaml` según tu país, palabras clave y perfil.
+
+## Paso 4: probar
 En una terminal dentro de esta carpeta:
 ```
 .venv\Scripts\python.exe agente.py --probar-telegram
@@ -63,7 +74,7 @@ Para Claude:
    `ANTHROPIC_API_KEY=tu-clave`
 3. El modelo se elige en `config.yaml`, sección `claude`. Por defecto es `claude-opus-5-5` (el más capaz, aprox. US$0.70 por corrida). `claude-haiku-5-5` cuesta unos US$0.02 por corrida. Son estimados: el costo real lo ves en platform.claude.com > Usage.
 
-## Paso 4: dejarlo automático
+## Paso 5: dejarlo automático
 Doble clic en **`programar_tarea.bat`**. Desde mañana correrá a las 8:00 a. m. con Gemini (tu PC debe estar encendida). Si prefieres Claude en la tarea diaria, abre `programar_tarea.bat` con el Bloc de notas y cambia `ejecutar.bat` por `ejecutar_claude.bat`. Si algo falla, mira `registro.txt`.
 
 ## Cosas importantes

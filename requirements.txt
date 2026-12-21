@@ -2,4 +2,5 @@ requests
 pyyaml
 python-dotenv
 fpdf2
+pypdf
 anthropic
